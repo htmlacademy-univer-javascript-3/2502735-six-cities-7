@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Offer } from '../../types/offer';
+import { memo } from 'react';
 
 type CardProps = {
   offer: Offer;
@@ -8,7 +9,7 @@ type CardProps = {
   isNear?: boolean; // Флаг для блока неподалёку
 };
 
-export default function Card({ offer, onMouseEnter, onMouseLeave, isNear = false }: CardProps): JSX.Element {
+function Card({ offer, onMouseEnter, onMouseLeave, isNear = false }: CardProps): JSX.Element {
   const { id, title, type, price, isFavorite, isPremium, rating, previewImage } = offer;
 
   return (
@@ -54,3 +55,5 @@ export default function Card({ offer, onMouseEnter, onMouseLeave, isNear = false
     </article>
   );
 }
+
+export default memo(Card);

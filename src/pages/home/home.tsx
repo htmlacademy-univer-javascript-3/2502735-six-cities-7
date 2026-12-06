@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import CitiesList from '../../components/cities-list/cities-list';
 import OfferList from '../../components/offer-list/offer-list';
 import Spinner from '../../components/spinner/spinner';
@@ -8,29 +8,47 @@ import Map from '../../components/map/map';
 import { AppRoute, AuthorizationStatus, CITIES } from '../../const';
 import { useAppDispatch, useAppSelector } from '../../hooks/use-store';
 import { changeCity } from '../../store/action';
-import sortOffers from '../../utils/sort-offers';
+import { makeSelectSortedCityOffers, selectAuthorizationStatus, selectCity, selectCityOffers, selectHasError, selectIsOffersLoading, selectOffers, selectUserEmail } from '../../store/selectors';
 
 function Home(): JSX.Element {
-
   const dispatch = useAppDispatch();
-  const isOffersLoading = useAppSelector((state) => state.isOffersLoading);
-  const activeCity = useAppSelector((state) => state.city);
-  const offers = useAppSelector((state) => state.offers);
-  const hasError = useAppSelector((state) => state.hasError);
-  const authorizationStatus = useAppSelector((state) => state.authorizationStatus);
-  const userEmail = useAppSelector((state) => state.userEmail);
+  const activeCity = useAppSelector(selectCity);
+  const offers = useAppSelector(selectOffers);
+  const cityOffers = useAppSelector(selectCityOffers);
+  const isOffersLoading = useAppSelector(selectIsOffersLoading);
+  const hasError = useAppSelector(selectHasError);
+  const authorizationStatus = useAppSelector(selectAuthorizationStatus);
+  const userEmail = useAppSelector(selectUserEmail);
 
   const [activeSort, setActiveSort] = useState<SortType>('Popular');
   const [selectedPoint, setSelectedPoint] = useState<string | null>(null);
 
-  const cityOffers = offers.filter((offer) => offer.city.name === activeCity);
-  const sortedOffers = sortOffers(cityOffers, activeSort);
-  const city = cityOffers[0]?.city.location ?? offers[0]?.city.location;
-  const points = sortedOffers.map(({ id, location }) => ({ id, location }));
+  const selectSortedOffers = useMemo(makeSelectSortedCityOffers, []);
+  const sortedOffers = useAppSelector((state) =>
+    selectSortedOffers(state, activeSort)
+  );
 
-  const handleCityChange = (newCity: string) => {
-    dispatch(changeCity(newCity));
-  };
+  const city = useMemo(
+    () => cityOffers[0]?.city.location ?? offers[0]?.city.location,
+    [cityOffers, offers]
+  );
+
+  const points = useMemo(
+    () => sortedOffers.map(({ id, location }) => ({ id, location })),
+    [sortedOffers]
+  );
+
+  const handleCityChange = useCallback(
+    (newCity: string) => {
+      setSelectedPoint(null);
+      dispatch(changeCity(newCity));
+    },
+    [dispatch]
+  );
+
+  const handleOfferHover = useCallback((offerId: string | null) => {
+    setSelectedPoint(offerId);
+  }, []);
 
   return (
     <div className="page page--gray page--main">
@@ -39,7 +57,13 @@ function Home(): JSX.Element {
           <div className="header__wrapper">
             <div className="header__left">
               <a className="header__logo-link header__logo-link--active">
-                <img className="header__logo" src="img/logo.svg" alt="6 cities logo" width="81" height="41" />
+                <img
+                  className="header__logo"
+                  src="img/logo.svg"
+                  alt="6 cities logo"
+                  width="81"
+                  height="41"
+                />
               </a>
             </div>
             <nav className="header__nav">
@@ -93,7 +117,7 @@ function Home(): JSX.Element {
             <section className="cities__places places">
               <h2 className="visually-hidden">Places</h2>
               <b className="places__found">
-                {cityOffers.length} places to stay in {activeCity}
+                {sortedOffers.length} places to stay in {activeCity}
               </b>
               <SortOptions
                 activeSort={activeSort}
@@ -101,12 +125,15 @@ function Home(): JSX.Element {
               />
               {isOffersLoading && <Spinner />}
               {hasError && !isOffersLoading && (
-                <p>Не удалось загрузить предложения. Попробуйте обновить страницу позже.</p>
+                <p>
+                  Не удалось загрузить предложения. Попробуйте обновить страницу
+                  позже.
+                </p>
               )}
               {!isOffersLoading && !hasError && (
                 <OfferList
                   offers={sortedOffers}
-                  onOfferHover={setSelectedPoint}
+                  onOfferHover={handleOfferHover}
                 />
               )}
             </section>

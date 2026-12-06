@@ -1,6 +1,7 @@
 import { FormEvent, Fragment, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks/use-store';
 import { postReviewAction } from '../../store/api-actions';
+import { selectIsCommentSending } from '../../store/selectors';
 
 type ReviewFormProps = {
   offerId: string;
@@ -16,7 +17,7 @@ const RATINGS = [
 
 function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
   const dispatch = useAppDispatch();
-  const isCommentSending = useAppSelector((state) => state.isCommentSending);
+  const isCommentSending = useAppSelector(selectIsCommentSending);
 
   const [rating, setRating] = useState<number>(0);
   const [comment, setComment] = useState<string>('');

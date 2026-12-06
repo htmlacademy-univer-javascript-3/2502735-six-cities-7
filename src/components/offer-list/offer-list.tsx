@@ -1,4 +1,4 @@
-//import { useState } from 'react';
+import { memo } from 'react';
 import Card from '../cards/cards';
 import { Offer } from '../../types/offer';
 
@@ -23,4 +23,4 @@ function OfferList({ offers, onOfferHover }: OfferListProps): JSX.Element {
   );
 }
 
-export default OfferList;
+export default memo(OfferList);

@@ -1,16 +1,13 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Home from './pages/home/home';
 import Login from './pages/login/login';
 import Favorites from './pages/favorites/favorites';
 import Offer from './pages/offer/offer';
 import NotFound from './pages/not-found/not-found';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import {AppRoute} from './const';
+import { AppRoute } from './const';
 import PrivateRoute from './router/private-route';
-import { useAppSelector } from './hooks/use-store';
 
 function App(): JSX.Element {
-  const offers = useAppSelector((state) => state.offers);
-
   return (
     <BrowserRouter>
       <Routes>
@@ -20,7 +17,7 @@ function App(): JSX.Element {
           path={AppRoute.Favorites}
           element={
             <PrivateRoute>
-              <Favorites offers={offers} />
+              <Favorites />
             </PrivateRoute>
           }
         />

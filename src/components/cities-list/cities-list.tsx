@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 type CitiesListProps = {
   cities: readonly string[];
   activeCity: string;
@@ -33,4 +35,4 @@ function CitiesList({ cities, activeCity, onCityChange }: CitiesListProps): JSX.
   );
 }
 
-export default CitiesList;
+export default memo(CitiesList);

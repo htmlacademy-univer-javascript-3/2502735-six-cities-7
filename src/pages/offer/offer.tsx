@@ -8,19 +8,21 @@ import Spinner from '../../components/spinner/spinner';
 import { AppRoute, AuthorizationStatus } from '../../const';
 import { useAppDispatch, useAppSelector } from '../../hooks/use-store';
 import { fetchOfferDetailsAction } from '../../store/api-actions';
+import { selectActiveOffer, selectAuthorizationStatus, selectIsOfferLoading, selectIsOfferNotFound, selectNearbyOffers, selectReviews, selectUserEmail, } from '../../store/selectors';
 
 function Offer(): JSX.Element {
   const { id } = useParams<{ id: string }>();
   const dispatch = useAppDispatch();
   const [selectedPoint] = useState<string | null>(null);
 
-  const authorizationStatus = useAppSelector((state) => state.authorizationStatus);
-  const userEmail = useAppSelector((state) => state.userEmail);
-  const activeOffer = useAppSelector((state) => state.activeOffer);
-  const nearbyOffers = useAppSelector((state) => state.nearbyOffers);
-  const reviews = useAppSelector((state) => state.reviews);
-  const isOfferLoading = useAppSelector((state) => state.isOfferLoading);
-  const isOfferNotFound = useAppSelector((state) => state.isOfferNotFound);
+  const authorizationStatus = useAppSelector(selectAuthorizationStatus);
+  const userEmail = useAppSelector(selectUserEmail);
+
+  const activeOffer = useAppSelector(selectActiveOffer);
+  const nearbyOffers = useAppSelector(selectNearbyOffers);
+  const reviews = useAppSelector(selectReviews);
+  const isOfferLoading = useAppSelector(selectIsOfferLoading);
+  const isOfferNotFound = useAppSelector(selectIsOfferNotFound);
 
   useEffect(() => {
     if (id) {

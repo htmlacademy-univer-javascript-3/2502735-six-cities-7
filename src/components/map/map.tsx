@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, memo } from 'react';
 import { Icon, Marker, layerGroup } from 'leaflet';
 import useMap from '../../hooks/use-map';
 import { Location } from '../../types/offer';
@@ -62,4 +62,4 @@ function Map(props: MapProps): JSX.Element {
   return <div style={{ height: '100%', width: '100%' }} ref={mapRef}></div>;
 }
 
-export default Map;
+export default memo(Map);

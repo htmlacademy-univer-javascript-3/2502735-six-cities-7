@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 
 export type SortType =
   | 'Popular'
@@ -61,4 +61,4 @@ function SortOptions({ activeSort, onSortChange }: SortOptionsProps): JSX.Elemen
   );
 }
 
-export default SortOptions;
+export default memo(SortOptions);
