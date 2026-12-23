@@ -41,3 +41,7 @@ export type FavoriteStatus = {
   offerId: string;
   isFavorite: boolean;
 };
+
+export type FavoriteResult = FavoriteStatus & {
+  offer: Offer;
+};

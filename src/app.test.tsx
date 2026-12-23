@@ -21,7 +21,7 @@ describe('Application routing', () => {
   it('should render the main page', () => {
     renderPage(AppRoute.Home);
 
-    expect(screen.getByText(/places to stay in Paris/)).toBeInTheDocument();
+    expect(screen.getByText(/to stay in Paris/)).toBeInTheDocument();
   });
 
   it('should render the login page', () => {

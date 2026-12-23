@@ -21,7 +21,7 @@ function Header({ hasNavigation = true }: HeaderProps): JSX.Element {
   };
 
   let navigation = (
-    <ul className="header__nav-list">
+    <ul key="guest" className="header__nav-list">
       <li className="header__nav-item user">
         <Link className="header__nav-link header__nav-link--profile" to={AppRoute.Login}>
           <div className="header__avatar-wrapper user__avatar-wrapper"></div>
@@ -33,7 +33,7 @@ function Header({ hasNavigation = true }: HeaderProps): JSX.Element {
 
   if (authorizationStatus === AuthorizationStatus.Auth) {
     navigation = (
-      <ul className="header__nav-list">
+      <ul key="user" className="header__nav-list">
         <li className="header__nav-item user">
           <Link className="header__nav-link header__nav-link--profile" to={AppRoute.Favorites}>
             <div className="header__avatar-wrapper user__avatar-wrapper"></div>
@@ -48,6 +48,10 @@ function Header({ hasNavigation = true }: HeaderProps): JSX.Element {
         </li>
       </ul>
     );
+  }
+
+  if (authorizationStatus === AuthorizationStatus.Unknown) {
+    navigation = <ul key="unknown" className="header__nav-list"></ul>;
   }
 
   return (

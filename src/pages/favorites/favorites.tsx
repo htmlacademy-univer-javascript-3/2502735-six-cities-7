@@ -39,10 +39,10 @@ function Favorites(): JSX.Element {
   }
 
   return (
-    <div className={pageClassName}>
+    <div className={pageClassName} style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <Header />
 
-      <main className={mainClassName}>
+      <main className={mainClassName} style={{ flexGrow: 1 }}>
         <div className="page__favorites-container container">
           {isEmpty && (
             <section className="favorites favorites--empty">

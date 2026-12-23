@@ -51,6 +51,12 @@ function Home(): JSX.Element {
 
   const isEmpty = !isOffersLoading && !hasError && sortedOffers.length === 0;
 
+  let placesText = 'places';
+
+  if (sortedOffers.length === 1) {
+    placesText = 'place';
+  }
+
   let mainClassName = 'page__main page__main--index';
 
   if (isEmpty) {
@@ -75,7 +81,7 @@ function Home(): JSX.Element {
               <section className="cities__places places">
                 <h2 className="visually-hidden">Places</h2>
                 <b className="places__found">
-                  {sortedOffers.length} places to stay in {activeCity}
+                  {sortedOffers.length} {placesText} to stay in {activeCity}
                 </b>
                 <SortOptions
                   activeSort={activeSort}

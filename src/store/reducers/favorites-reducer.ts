@@ -2,7 +2,7 @@ import { createReducer } from '@reduxjs/toolkit';
 import { AuthorizationStatus } from '../../const';
 import { Offers } from '../../types/offer';
 import { requireAuthorization } from '../action';
-import { fetchFavoritesAction } from '../api-actions';
+import { fetchFavoritesAction, changeFavoriteStatusAction } from '../api-actions';
 
 type FavoritesState = {
   favorites: Offers;
@@ -29,6 +29,14 @@ const favoritesReducer = createReducer(initialState, (builder) => {
     .addCase(fetchFavoritesAction.rejected, (state) => {
       state.isFavoritesLoading = false;
       state.hasFavoritesError = true;
+    })
+    .addCase(changeFavoriteStatusAction.fulfilled, (state, action) => {
+      const { offerId, isFavorite, offer } = action.payload;
+      state.favorites = state.favorites.filter((item) => item.id !== offerId);
+
+      if (isFavorite) {
+        state.favorites.push(offer);
+      }
     })
     .addCase(requireAuthorization, (state, action) => {
       if (action.payload !== AuthorizationStatus.Auth) {

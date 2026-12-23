@@ -3,7 +3,7 @@ import { AxiosError, AxiosInstance } from 'axios';
 import { AuthorizationStatus, APIRoute, FavoriteStatusCode } from '../const';
 import { saveToken, dropToken } from '../services/token';
 import { AuthData, AuthInfo } from '../types/auth';
-import { FullOffer, Offers, FavoriteStatus } from '../types/offer';
+import { FullOffer, Offers, FavoriteStatus, FavoriteResult, Offer } from '../types/offer';
 import { requireAuthorization, setUserEmail } from './action';
 import { AppDispatch, RootState } from './index';
 import { NewReviewData, Review } from '../types/review';
@@ -69,19 +69,18 @@ export const fetchFavoritesAction = createAsyncThunk<Offers, undefined, ThunkCon
   }
 );
 
-export const changeFavoriteStatusAction = createAsyncThunk<FavoriteStatus, FavoriteStatus, ThunkConfig>(
+export const changeFavoriteStatusAction = createAsyncThunk<FavoriteResult, FavoriteStatus, ThunkConfig>(
   'favorites/changeStatus',
-  async ({ offerId, isFavorite }, { dispatch, extra: api }) => {
+  async ({ offerId, isFavorite }, { extra: api }) => {
     let status = FavoriteStatusCode.Remove;
 
     if (isFavorite) {
       status = FavoriteStatusCode.Add;
     }
 
-    await api.post(`${APIRoute.Favorite}/${offerId}/${status}`);
-    void dispatch(fetchFavoritesAction());
+    const { data } = await api.post<Offer>(`${APIRoute.Favorite}/${offerId}/${status}`);
 
-    return { offerId, isFavorite };
+    return { offerId, isFavorite, offer: data };
   }
 );
 

@@ -72,7 +72,7 @@ function Offer(): JSX.Element {
   return (
     <div className="page">
       <Header></Header>
-      <main className="page__main page__main--property">
+      <main className="page__main page__main--offer">
         <section className="offer">
           <div className="offer__gallery-container container">
             <div className="offer__gallery">
